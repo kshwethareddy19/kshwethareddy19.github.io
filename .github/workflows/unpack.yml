@@ -1,0 +1,22 @@
+name: Unpack website
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/unpack.yml']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          unzip -q Shwetha_GitHub_Website.zip -d "$RUNNER_TEMP/site"
+          cp -r "$RUNNER_TEMP/site/upload-these/." .
+          git rm -q Shwetha_GitHub_Website.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add portfolio website"
+          git push
